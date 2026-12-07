@@ -484,8 +484,13 @@ export interface BaseGuardContext {
  * The type extends Issue to maintain assignability to Issue parameters.
  */
 export type IssueWithRequirements<R extends Record<string, Requirement>> =
-  Issue & { fields: FieldsWithAccess<R>; [fieldName: string]: any } & {
-    -readonly [K in FieldRequirementKeys<R> as R[K] extends { name: infer N extends string } ? N : K]: FieldValueOrNull<R[K]>
+  Issue & {
+    fields: FieldsWithAccess<R>;
+    [fieldName: string]: [FieldRequirementKeys<R>] extends [never] ? any : unknown;
+  } & {
+    -readonly [K in FieldRequirementKeys<R> as R[K] extends { name: infer N extends string }
+      ? string extends N ? never : N
+      : K]: FieldValueOrNull<R[K]>
   };
 
 /**
