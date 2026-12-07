@@ -113,10 +113,14 @@ type HasNestedValues<T> = Exclude<keyof T, RequirementPropertyNames> extends nev
 type ProjectCustomFieldFor<FT> =
   FT extends 'User.fieldType' ? UserProjectCustomField
   : FT extends 'UserGroup.fieldType' ? GroupProjectCustomField
-  : FT extends `${string}.fieldType` ? BundleProjectCustomField
+  : FT extends `${string}.fieldType` ? BundleProjectCustomFieldFor<FT>
   : FT extends 'period' ? PeriodProjectCustomField
   : FT extends 'text' ? TextProjectCustomField
   : SimpleProjectCustomField;
+
+type BundleProjectCustomFieldFor<FT> = ExtractEntityType<FT> extends Field
+  ? Omit<BundleProjectCustomField, 'values'> & { readonly values: Set<ExtractEntityType<FT>> }
+  : BundleProjectCustomField;
 
 /**
  * Keys of a requirements object that describe custom fields (string `type`).
@@ -480,7 +484,9 @@ export interface BaseGuardContext {
  * The type extends Issue to maintain assignability to Issue parameters.
  */
 export type IssueWithRequirements<R extends Record<string, Requirement>> =
-  Issue & { fields: FieldsWithAccess<R> } & { -readonly [K in FieldRequirementKeys<R>]: FieldValueOrNull<R[K]> };
+  Issue & { fields: FieldsWithAccess<R>; [fieldName: string]: any } & {
+    -readonly [K in FieldRequirementKeys<R> as R[K] extends { name: infer N extends string } ? N : K]: FieldValueOrNull<R[K]>
+  };
 
 /**
  * The execution context for action functions.
@@ -4392,7 +4398,7 @@ export declare class User extends BaseEntity {
    * @param project The project to check for the specified permission assignment. If omitted, checks if the user has the global role.
    * @returns If the user has the permission, returns `true`.
    */
-  hasPermission(permissionKey: PermissionKey, project?: Project | null): boolean;
+  hasPermission(permissionKey: PermissionKey | Lowercase<PermissionKey>, project?: Project | null): boolean;
 
   /**
    * Checks whether the user is granted the specified role in the specified project. When the project parameter is not specified, checks whether the user has the specified role in any project.
