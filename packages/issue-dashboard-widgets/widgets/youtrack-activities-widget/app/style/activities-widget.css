@@ -406,13 +406,13 @@
 .aw__activity__text__value .diff-ins {
   text-decoration: none;
 
-  background-color: #e6ffe6;
+  background-color: var(--ring-added-background-color);
 }
 
 .aw__activity__text__value .diff-del {
   text-decoration: none;
 
-  background-color: #ffe6e6;
+  background-color: var(--ring-removed-background-color);
 }
 
 .aw__activity__link {
