@@ -80,6 +80,12 @@ Return type: `number`.
 
 A timestamp representation of the specified string.
 
+### Date fields and period arithmetic
+
+Date-only fields store the selected date at noon UTC. Compare or construct calendar dates on that basis and use date-time fields when an exact instant matters. Timestamp values are in milliseconds.
+
+For period arithmetic or comparisons, convert both values to minutes first. Use `getMinutes()`, `getHours()`, `getDays()`, and `getWeeks()` with the instance's time-tracking hours per working day and days per working week. To write the result to a period field, convert minutes to milliseconds and pass the result to `toPeriod()`.
+
 ### toPeriod
 
 Creates a period representation of an argument.

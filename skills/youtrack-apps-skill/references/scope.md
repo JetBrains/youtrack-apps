@@ -134,26 +134,18 @@ See [App settings scope](app-persistence.md#choosing-scope).
 
 ## 7. Permissions
 
-System administrators can manage global configuration and every project configuration.
+Use a permanent token for an account with the permissions required by the operation.
 
-Project administrators can:
+| Operation | Required permission |
+| --- | --- |
+| Upload a new app | `Update App Content` in at least one project or `Low-level Admin Write`. Without the latter, YouTrack installs apps with global modules deactivated. |
+| Update a project-only app | `Update App Content` in every attached non-archived project, or in at least one project if there are no such attachments. `Low-level Admin Write` also suffices. |
+| Update an app with global modules, upgrade a Marketplace app to a higher major version, or change system-level activation | `Low-level Admin Write`. |
+| Attach or activate project-level modules | `Update Project` in the target project. The app must already be active at the system level. |
 
-- configure project-level app parts and attach apps to projects they administer;
-- update a custom app's source only when it has no global components and they have app-content access in every attached project;
-- upload a new app with global-level modules. YouTrack disables the app automatically, and only a system administrator can enable it.
+See [Updating app settings](app-persistence.md#updating-settings) for CLI configuration.
 
-## 8. Administration UIs
-
-| Location | Purpose | Access |
-| --- | --- | --- |
-| Administration → Apps | Manages all apps globally. Global app settings, visibility, and enable/disable controls are available only here. It also lists workflow apps. | Visible to system and project administrators. Global configuration requires a system administrator. Package actions follow app-content permissions. |
-| Administration → Workflows | Manages workflow apps globally. It shows apps with the Workflow tag, which means they contain at least one workflow rule. This UI remains for backward compatibility; the same apps also appear under Administration → Apps. | Visible to system and project administrators. Package actions follow app-content permissions. |
-| Projects → _Project_ → Settings → Apps | Manages app setup for one project. | Editable by system administrators and administrators of that project. |
-| Projects → _Project_ → Settings → Workflows | Manages workflow rules for one project and shows only rules provided by apps. | Editable by system administrators and administrators of that project. |
-
-Prefer the CLI when reading or changing app settings. Use `youtrack-app app settings` to read values and `youtrack-app app settings-set` to update them. `settings-set` accepts a partial settings object and preserves omitted keys. Both commands support global and project settings. See [Updating app settings](app-persistence.md#updating-settings).
-
-## 9. Where scopes meet
+## 8. Where scopes meet
 
 One feature may involve several scoped parts. Together, their scopes determine where the feature is available, which settings it reads, and which permissions YouTrack checks.
 
@@ -179,7 +171,7 @@ The endpoint's execution context determines which settings it can read.
 
 A global endpoint cannot use a project-only setting because it has no project context from which to select a value.
 
-## 10. References
+## 9. References
 
 - [Widget configuration and extension points](widgets.md)
 - [HTTP handler scope](script-types.md#scope-semantics)

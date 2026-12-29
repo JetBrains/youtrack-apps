@@ -34,7 +34,7 @@ Each app setting is declared as a field of the `properties` object. The key is t
 | --- | --- | --- | --- |
 | `title` | string | yes | Setting name shown in the YouTrack UI. |
 | `description` | string | no | Description shown in the UI under the setting. |
-| `type` | string | yes | Setting value type. Allowed values: `string`, `integer`, `number`, `boolean`, `array`, `object`. `array` and `object` represent YouTrack core entities. |
+| `type` | string | yes | Setting value type. Allowed values: `string`, `integer`, `number`, `boolean`, `array`, `object`. See [Array settings](#array-settings) for supported array values. |
 | `format` | string | no | Expected value format. Use [`secret`](#secrets) for hidden credentials; `date` displays a calendar picker. |
 | `x-entity` | string | no | YouTrack-specific parameter for `array` and `object` settings that refers to a core YouTrack entity. Supported entities: `Issue`, `Article`, `Project`, `User`, `UserGroup`. |
 | [`x-scope`](#choosing-scope)| string | no | YouTrack-specific parameter that restricts configuration level. Use `GLOBAL` for global-only settings, `PROJECT` for project-only settings, or omit it when the setting should be configurable at both levels. |
@@ -47,13 +47,21 @@ Each app setting is declared as a field of the `properties` object. The key is t
 | `enum` | Array.<any> | Closed list of values the user can choose from. |
 | `exclusiveMaximum` | number | Exclusive upper limit for `integer` and `number` settings. |
 | `exclusiveMinimum` | number | Exclusive lower limit for `integer` and `number` settings. |
-| `items` | object | Required for `array` settings. Contains a reference to a core YouTrack entity. |
+| `items` | object | Required for `array` settings. Defines the schema shared by all items. |
 | `maximum` | number | Inclusive upper limit for `integer` and `number` settings. |
 | `maxLength` | integer | Maximum length for `string` settings. |
 | `minimum` | number | Inclusive lower limit for `integer` and `number` settings. |
 | `minItems` | integer | Minimum item count for `array` settings. Combine with root `required` to require a non-empty array. |
 | `minLength` | integer | Minimum length for `string` settings. |
 | `multipleOf` | number | Value is valid only when division by this number results in an integer. Must be greater than `0`; applies to `integer` and `number` settings. |
+
+### Array settings
+
+Declare one `items` schema per array. Entity items use `type: "object"` and `x-entity` and resolve to an unordered YouTrack API Set with unique members. On YouTrack 2026.3+, primitive items use `string`, `integer`, `number`, or `boolean`, and object rows use `type: "object"` with `properties`. Both resolve to ordered JavaScript arrays. In-memory edits do not save settings.
+
+Use `minItems` and `maxItems` to limit array length, and combine `items.enum` with `uniqueItems: true` for distinct choices from a fixed list. Primitive defaults must match the item type. For lists of secrets, use secret string fields in object rows.
+
+Each global or project configuration supports up to 1,000 object rows across all arrays, including nested rows. A row can contain one level of nested object arrays as direct properties. Declare row fields explicitly and use `additionalProperties: false` to reject unknown fields. Row schemas and fields do not support references, schema combinators, `patternProperties`, or schema-valued `additionalProperties`.
 
 ### Choosing Scope
 
@@ -115,6 +123,8 @@ the global value. Writing that key at the project level creates or changes only
 the project's override. It does not change the global value or any other
 project's override. A `GLOBAL` setting belongs only in the global object; a
 `PROJECT` setting belongs only in the relevant project's object.
+
+Setting an array key replaces the entire array, including when a project override is `[]`. For object arrays, read the current configuration first and keep each existing row's REST-only `$itemId` when editing or reordering. Omit it for new rows. The `<***>` mask preserves a saved secret only in the same row and configuration. Nested rows must stay under the same parent. Supply required secrets when creating rows or project overrides.
 
 ### Required Settings
 

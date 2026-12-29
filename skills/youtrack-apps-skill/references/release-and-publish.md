@@ -92,6 +92,8 @@ gh secret set MARKETPLACE_TOKEN < token.txt && rm token.txt
 
 The plugin id is public and belongs in the workflow. The token is secret and must not be committed.
 
+Before submitting an app or update, review outbound backend calls. Prefer the [async HTTP APIs](api/async-functions.md) to keep write transactions and handler threads from waiting on external services. If the backend uses async HTTP methods or async functions, set `minYouTrackVersion` to at least `2026.2`.
+
 ## Add the optional Marketplace publishing workflow
 
 Copy [assets/publish-marketplace.yml](../assets/publish-marketplace.yml) to

@@ -152,12 +152,8 @@ Parent types: `BaseEntity`.
 
 ##### Methods
 - [`addTag`](#addtag)
-- [`becomes`](#becomes)
 - [`hasTag`](#hastag)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
 - [`removeTag`](#removetag)
-- [`was`](#was)
 
 #### Properties
 
@@ -268,23 +264,6 @@ The tag that has been added to the article.
 article.addTag('review');
 ```
 
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
 ##### hasTag
 
 Checks whether the specified tag is attached to the article.
@@ -302,41 +281,6 @@ Since: `2023.1`
 Return type: `Boolean`.
 
 If the specified tag is attached to the article, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
 
 ##### removeTag
 
@@ -363,25 +307,6 @@ The tag that has been removed from the article.
 article.removeTag('waiting for review');
 ```
 
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-basearticleattachment"></a>
 ### BaseArticleAttachment
 
@@ -396,12 +321,6 @@ Parent types: `BaseEntity`, `PersistentFile`.
 - [`fileUrl`](#fileurl)
 - [`isRemoved`](#isremoved)
 - [`metaData`](#metadata)
-
-##### Methods
-- [`becomes`](#becomes)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -441,79 +360,6 @@ Since: `2026.1`
 
 Return type: `String`  
 
-#### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-basearticlecomment"></a>
 ### BaseArticleComment
 
@@ -531,12 +377,6 @@ Parent types: `BaseEntity`.
 - [`isPinned`](#ispinned)
 - [`text`](#text)
 - [`updated`](#updated)
-
-##### Methods
-- [`becomes`](#becomes)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -578,79 +418,6 @@ Readonly
 
 Return type: `Number`  
 
-#### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-basecomment"></a>
 ### BaseComment
 
@@ -667,12 +434,6 @@ Parent types: `BaseEntity`.
 - [`mentionedUsers`](#mentionedusers)
 - [`text`](#text)
 - [`updated`](#updated)
-
-##### Methods
-- [`becomes`](#becomes)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -723,79 +484,6 @@ Time the comment was last updated.
 Readonly  
 
 Return type: `Number`  
-
-#### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-baseentity"></a>
 ### BaseEntity
@@ -957,12 +645,6 @@ Parent types: `BaseEntity`.
 - [`type`](#type)
 - [`updated`](#updated)
 
-##### Methods
-- [`becomes`](#becomes)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
-
 #### Properties
 
 ##### author
@@ -1009,79 +691,6 @@ The date when the work item was last updated.
 Readonly  
 
 Return type: `Number`  
-
-#### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="types-entities"></a>
 ## Entities
@@ -1213,12 +822,6 @@ Parent types: `BaseEntity`.
 - [`user`](#user)
 - [`userName`](#username)
 
-##### Methods
-- [`becomes`](#becomes)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
-
 #### Properties
 
 ##### branch
@@ -1257,79 +860,6 @@ Since: `2018.1.38923`
 
 Return type: `String`  
 
-#### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-agile"></a>
 ### Agile
 
@@ -1347,7 +877,6 @@ Parent types: `BaseEntity`.
 
 ##### Methods
 - [`addIssue`](#addissue)
-- [`becomes`](#becomes)
 - [`containsIssue`](#containsissue)
 - [`findByExtensionProperties`](#findbyextensionproperties)
 - [`findByName`](#findbyname)
@@ -1357,11 +886,8 @@ Parent types: `BaseEntity`.
 - [`getRemovedSprints`](#getremovedsprints)
 - [`getSprints`](#getsprints)
 - [`isAdded`](#isadded)
-- [`isChanged`](#ischanged)
 - [`isRemoved`](#isremoved)
-- [`oldValue`](#oldvalue)
 - [`removeIssue`](#removeissue)
-- [`was`](#was)
 
 #### Properties
 
@@ -1409,23 +935,6 @@ Adds the issue to the current sprint of the board.
 | Name | Type | Description |
 | --- | --- | --- |
 | `issue` | `Issue` | The issue that is added to the board. |
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### containsIssue
 
@@ -1584,22 +1093,6 @@ Return type: `Boolean`.
 
 If the issue gets added to the board, returns ``true``.
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
 ##### isRemoved
 
 Checks whether the issue gets removed from the board in the current transaction.
@@ -1616,25 +1109,6 @@ Return type: `Boolean`.
 
 If the issue gets removed from the board, returns ``true``.
 
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
 ##### removeIssue
 
 Removes the issue from all sprints of this board where it belongs.
@@ -1644,25 +1118,6 @@ Removes the issue from all sprints of this board where it belongs.
 | Name | Type | Description |
 | --- | --- | --- |
 | `issue` | `Issue` | The issue that is removed from the board. |
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-appglobalstorage"></a>
 ### AppGlobalStorage
@@ -2049,9 +1504,8 @@ If the value of the field is changed in the current transaction, returns `true`.
 
 ##### oldValue
 
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
+Returns the previous value of a single-value field before an update was applied. If the field is not changed
+in the transaction, returns null.
 
 ###### Parameters
 
@@ -2063,8 +1517,8 @@ changed in the transaction, returns null.
 
 Return type: `Object`.
 
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
+If the field is changed in the current transaction, the previous value of the field.
+Otherwise, null.
 
 ##### was
 
@@ -2197,9 +1651,8 @@ If the value of the field is changed in the current transaction, returns `true`.
 
 ##### oldValue
 
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
+Returns the previous value of a single-value field before an update was applied. If the field is not changed
+in the transaction, returns null.
 
 ###### Parameters
 
@@ -2211,8 +1664,8 @@ changed in the transaction, returns null.
 
 Return type: `Object`.
 
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
+If the field is changed in the current transaction, the previous value of the field.
+Otherwise, null.
 
 ##### was
 
@@ -2347,9 +1800,8 @@ If the value of the field is changed in the current transaction, returns `true`.
 
 ##### oldValue
 
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
+Returns the previous value of a single-value field before an update was applied. If the field is not changed
+in the transaction, returns null.
 
 ###### Parameters
 
@@ -2361,8 +1813,8 @@ changed in the transaction, returns null.
 
 Return type: `Object`.
 
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
+If the field is changed in the current transaction, the previous value of the field.
+Otherwise, null.
 
 ##### was
 
@@ -2397,11 +1849,7 @@ Parent types: `BaseEntity`, `Field`.
 - [`fieldType`](#fieldtype)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -2422,23 +1870,6 @@ Readonly
 Return type: `String`  
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### findByExtensionProperties
 
@@ -2467,60 +1898,6 @@ The set of Build entities that contain the specified extension properties.
 }
 ```
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-bundleelementcondition"></a>
 ### BundleElementCondition
 
@@ -2535,12 +1912,6 @@ Parent types: `BaseEntity`.
 ##### Properties
 - [`bundleElement`](#bundleelement)
 - [`possibleValues`](#possiblevalues)
-
-##### Methods
-- [`becomes`](#becomes)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -2560,79 +1931,6 @@ Readonly
 
 Return type: `Set.<Field>`  
 
-#### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-bundleprojectcustomfield"></a>
 ### BundleProjectCustomField
 
@@ -2648,16 +1946,12 @@ Parent types: `BaseEntity`, `ProjectCustomField`.
 - [`valuesCondition`](#valuescondition)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`createValue`](#createvalue)
 - [`findByExtensionProperties`](#findbyextensionproperties)
 - [`findValueByName`](#findvaluebyname)
 - [`findValueByOrdinal`](#findvaluebyordinal)
 - [`getPossibleValuesForIssue`](#getpossiblevaluesforissue)
-- [`isChanged`](#ischanged)
 - [`isValuePermittedInIssue`](#isvaluepermittedinissue)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -2688,23 +1982,6 @@ Since: `2025.3`
 Return type: `FieldBasedBundleValuesCondition`  
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### createValue
 
@@ -2801,22 +2078,6 @@ Return type: `Set.<Field>`.
 
 The set of possible values for the custom field.
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
 ##### isValuePermittedInIssue
 
 Checks if a specified value is allowed in the issue.
@@ -2835,44 +2096,6 @@ Since: `2025.2`
 Return type: `Boolean`.
 
 If the conditions for using the specified value in the issue have been met, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-calendar"></a>
 ### Calendar
@@ -2950,12 +2173,6 @@ Parent types: `BaseEntity`.
 - [`url`](#url)
 - [`vcsChanges`](#vcschanges)
 
-##### Methods
-- [`becomes`](#becomes)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
-
 #### Properties
 
 ##### pullRequests
@@ -2994,79 +2211,6 @@ Since: `2020.3`
 
 Return type: `Set.<VcsChange>`  
 
-#### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-channel"></a>
 ### Channel
 
@@ -3102,11 +2246,7 @@ Parent types: `BaseEntity`, `Field`.
 - [`fieldType`](#fieldtype)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -3119,23 +2259,6 @@ Readonly
 Return type: `String`  
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### findByExtensionProperties
 
@@ -3163,60 +2286,6 @@ The set of EnumField entities that contain the specified extension properties.
    property2: "value2"
 }
 ```
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-feedbackform"></a>
 ### FeedbackForm
@@ -3285,12 +2354,6 @@ Parent types: `BaseEntity`.
 - [`presentation`](#presentation)
 - [`stringType`](#stringtype)
 - [`textType`](#texttype)
-
-##### Methods
-- [`becomes`](#becomes)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -3414,79 +2477,6 @@ Readonly
 
 Return type: `String`  
 
-#### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-fieldbasedbundlevaluescondition"></a>
 ### FieldBasedBundleValuesCondition
 
@@ -3501,12 +2491,6 @@ Parent types: `BaseEntity`, `FieldBasedValuesCondition`.
 ##### Properties
 - [`conditions`](#conditions)
 
-##### Methods
-- [`becomes`](#becomes)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
-
 #### Properties
 
 ##### conditions
@@ -3517,79 +2501,6 @@ Readonly
 Since: `2025.3`  
 
 Return type: `Set.<BundleElementCondition>`  
-
-#### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-fieldbaseduservaluescondition"></a>
 ### FieldBasedUserValuesCondition
@@ -3605,12 +2516,6 @@ Parent types: `BaseEntity`, `FieldBasedValuesCondition`.
 ##### Properties
 - [`conditions`](#conditions)
 
-##### Methods
-- [`becomes`](#becomes)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
-
 #### Properties
 
 ##### conditions
@@ -3621,79 +2526,6 @@ Readonly
 Since: `2025.3`  
 
 Return type: `Set.<UserCondition>`  
-
-#### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-fieldbasedvaluescondition"></a>
 ### FieldBasedValuesCondition
@@ -3709,12 +2541,6 @@ Parent types: `BaseEntity`.
 ##### Properties
 - [`field`](#field)
 
-##### Methods
-- [`becomes`](#becomes)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
-
 #### Properties
 
 ##### field
@@ -3725,79 +2551,6 @@ Readonly
 Since: `2025.3`  
 
 Return type: `BundleProjectCustomField`  
-
-#### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-gantt"></a>
 ### Gantt
@@ -3819,14 +2572,10 @@ Parent types: `BaseEntity`.
 
 ##### Methods
 - [`addIssue`](#addissue)
-- [`becomes`](#becomes)
 - [`containsIssue`](#containsissue)
 - [`findByExtensionProperties`](#findbyextensionproperties)
 - [`findChartByName`](#findchartbyname)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
 - [`removeIssue`](#removeissue)
-- [`was`](#was)
 
 #### Properties
 
@@ -3881,23 +2630,6 @@ Adds the specified issue to the Gantt chart.
 | Name | Type | Description |
 | --- | --- | --- |
 | `issue` | `Issue` | The issue to add to the Gantt chart. |
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### containsIssue
 
@@ -3958,41 +2690,6 @@ Return type: `Gantt`.
 
 The most relevant chart found by name.
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
 ##### removeIssue
 
 Removes the specified issue from the Gantt chart. If the issue was not present on the chart, nothing happens.
@@ -4002,25 +2699,6 @@ Removes the specified issue from the Gantt chart. If the issue was not present o
 | Name | Type | Description |
 | --- | --- | --- |
 | `issue` | `Issue` | The issue to remove from the Gantt chart. |
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-groupprojectcustomfield"></a>
 ### GroupProjectCustomField
@@ -4035,12 +2713,8 @@ Parent types: `BaseEntity`, `ProjectCustomField`.
 - [`values`](#values)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
 - [`findValueByName`](#findvaluebyname)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -4053,23 +2727,6 @@ Readonly
 Return type: `Set.<UserGroup>`  
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### findByExtensionProperties
 
@@ -4113,60 +2770,6 @@ Returns the value that matches the specified name in a custom field that stores 
 Return type: `UserGroup`.
 
 The group with the specified name. This group can be set as the value for a field that stores a user group.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-issue"></a>
 ### Issue
@@ -5023,9 +3626,8 @@ If the issue is accessible for the user, returns 'true'.
 
 ##### oldValue
 
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
+Returns the previous value of a single-value field before an update was applied. If the field is not changed
+in the transaction, returns null.
 
 ###### Parameters
 
@@ -5037,8 +3639,8 @@ changed in the transaction, returns null.
 
 Return type: `Object`.
 
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
+If the field is changed in the current transaction, the previous value of the field.
+Otherwise, null.
 
 ##### pauseSLA
 
@@ -5336,9 +3938,8 @@ If the value of the field is changed in the current transaction, returns `true`.
 
 ##### oldValue
 
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
+Returns the previous value of a single-value field before an update was applied. If the field is not changed
+in the transaction, returns null.
 
 ###### Parameters
 
@@ -5350,8 +3951,8 @@ changed in the transaction, returns null.
 
 Return type: `Object`.
 
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
+If the field is changed in the current transaction, the previous value of the field.
+Otherwise, null.
 
 ##### was
 
@@ -5580,9 +4181,8 @@ When 'true', the specified user has access to view the comment. Otherwise, 'fals
 
 ##### oldValue
 
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
+Returns the previous value of a single-value field before an update was applied. If the field is not changed
+in the transaction, returns null.
 
 ###### Parameters
 
@@ -5594,8 +4194,8 @@ changed in the transaction, returns null.
 
 Return type: `Object`.
 
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
+If the field is changed in the current transaction, the previous value of the field.
+Otherwise, null.
 
 ##### was
 
@@ -5861,9 +4461,8 @@ If the value of the field is changed in the current transaction, returns `true`.
 
 ##### oldValue
 
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
+Returns the previous value of a single-value field before an update was applied. If the field is not changed
+in the transaction, returns null.
 
 ###### Parameters
 
@@ -5875,8 +4474,8 @@ changed in the transaction, returns null.
 
 Return type: `Object`.
 
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
+If the field is changed in the current transaction, the previous value of the field.
+Otherwise, null.
 
 ##### was
 
@@ -5952,11 +4551,7 @@ Parent types: `BaseEntity`, `Field`.
 - [`owner`](#owner)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -5977,23 +4572,6 @@ Readonly
 Return type: `User`  
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### findByExtensionProperties
 
@@ -6022,60 +4600,6 @@ The set of OwnedField entities that contain the specified extension properties.
 }
 ```
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-periodprojectcustomfield"></a>
 ### PeriodProjectCustomField
 
@@ -6091,11 +4615,7 @@ Parent types: `BaseEntity`, `ProjectCustomField`, `SimpleProjectCustomField`.
 #### Contents
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Examples
 
@@ -6115,23 +4635,6 @@ issue.fields.Estimation = dateTime.toPeriod('2w4d3h15m'); // full form
 ```
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### findByExtensionProperties
 
@@ -6160,60 +4663,6 @@ The set of PeriodProjectCustomField entities that contain the specified extensio
 }
 ```
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-persistentfile"></a>
 ### PersistentFile
 
@@ -6231,11 +4680,7 @@ Parent types: `BaseEntity`.
 - [`size`](#size)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -6283,23 +4728,6 @@ Return type: `Number`
 
 #### Methods
 
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
 ##### findByExtensionProperties
 
 Searches for PersistentFile entities with extension properties that match the specified query.
@@ -6326,60 +4754,6 @@ The set of PersistentFile entities that contain the specified extension properti
    property2: "value2"
 }
 ```
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-project"></a>
 ### Project
@@ -6411,7 +4785,6 @@ Parent types: `BaseEntity`.
 - [`workItemAttributes`](#workitemattributes)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
 - [`findByKey`](#findbykey)
 - [`findByName`](#findbyname)
@@ -6419,10 +4792,7 @@ Parent types: `BaseEntity`.
 - [`findWorkItemAttributeByName`](#findworkitemattributebyname)
 - [`intervalToWorkingMinutes`](#intervaltoworkingminutes)
 - [`isAgent`](#isagent)
-- [`isChanged`](#ischanged)
 - [`newDraft`](#newdraft)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -6598,23 +4968,6 @@ Return type: `Set.<WorkItemProjectAttribute>`
 
 #### Methods
 
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
 ##### findByExtensionProperties
 
 Searches for Project entities with extension properties that match the specified query.
@@ -6744,22 +5097,6 @@ Return type: `Boolean`.
 
 If the specified user is added to agents in the project, returns 'true'.
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
 ##### newDraft
 
 Creates a new issue draft.
@@ -6778,44 +5115,6 @@ Return type: `Issue`.
 
 Newly created issue draft.
 
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-projectcustomfield"></a>
 ### ProjectCustomField
 
@@ -6833,15 +5132,11 @@ Parent types: `BaseEntity`.
 
 ##### Methods
 - [`becomesInvisibleInIssue`](#becomesinvisibleinissue)
-- [`becomes`](#becomes)
 - [`becomesVisibleInIssue`](#becomesvisibleinissue)
 - [`getBackgroundColor`](#getbackgroundcolor)
 - [`getForegroundColor`](#getforegroundcolor)
 - [`getValuePresentation`](#getvaluepresentation)
-- [`isChanged`](#ischanged)
 - [`isVisibleInIssue`](#isvisibleinissue)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -6896,23 +5191,6 @@ Since: `2018.2.42312`
 Return type: `Boolean`.
 
 When `true`, the condition for showing the field is removed in the current transaction.
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### becomesVisibleInIssue
 
@@ -6982,22 +5260,6 @@ Return type: `String`.
 
 The string presentation of the value.
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
 ##### isVisibleInIssue
 
 Checks if a field is visible in the issue.
@@ -7038,44 +5300,6 @@ requirements: {
 }
 ```
 
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-projectteam"></a>
 ### ProjectTeam
 
@@ -7089,11 +5313,7 @@ Parent types: `BaseEntity`, `UserGroup`.
 - [`project`](#project)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -7107,23 +5327,6 @@ Since: `2025.3`
 Return type: `Project`  
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### findByExtensionProperties
 
@@ -7152,60 +5355,6 @@ The set of ProjectTeam entities that contain the specified extension properties.
 }
 ```
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-projecttype"></a>
 ### ProjectType
 
@@ -7221,11 +5370,7 @@ Parent types: `BaseEntity`.
 - [`typeName`](#typename)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -7255,23 +5400,6 @@ Return type: `String`
 
 #### Methods
 
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
 ##### findByExtensionProperties
 
 Searches for ProjectType entities with extension properties that match the specified query.
@@ -7299,60 +5427,6 @@ The set of ProjectType entities that contain the specified extension properties.
 }
 ```
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-projectversion"></a>
 ### ProjectVersion
 
@@ -7369,11 +5443,7 @@ Parent types: `BaseEntity`, `Field`.
 - [`startDate`](#startdate)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -7411,23 +5481,6 @@ Return type: `Number`
 
 #### Methods
 
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
 ##### findByExtensionProperties
 
 Searches for ProjectVersion entities with extension properties that match the specified query.
@@ -7455,60 +5508,6 @@ The set of ProjectVersion entities that contain the specified extension properti
 }
 ```
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-pullrequest"></a>
 ### PullRequest
 
@@ -7532,11 +5531,7 @@ Parent types: `BaseEntity`, `AbstractVcsItem`.
 - [`url`](#url)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -7619,23 +5614,6 @@ Return type: `String`
 
 #### Methods
 
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
 ##### findByExtensionProperties
 
 Searches for PullRequest entities with extension properties that match the specified query.
@@ -7662,60 +5640,6 @@ The set of PullRequest entities that contain the specified extension properties.
    property2: "value2"
 }
 ```
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-pullrequeststate"></a>
 ### PullRequestState
@@ -7815,13 +5739,9 @@ Parent types: `BaseEntity`, `WatchFolder`.
 - [`query`](#query)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
 - [`findByName`](#findbyname)
 - [`findQueryByName`](#findquerybyname)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -7850,23 +5770,6 @@ Readonly
 Return type: `String`  
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### findByExtensionProperties
 
@@ -7928,60 +5831,6 @@ Return type: `SavedQuery`.
 
 The most relevant saved search.
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-simplecalendar"></a>
 ### SimpleCalendar
 
@@ -8033,30 +5882,9 @@ Parent types: `BaseEntity`, `ProjectCustomField`.
 #### Contents
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### findByExtensionProperties
 
@@ -8085,60 +5913,6 @@ The set of SimpleProjectCustomField entities that contain the specified extensio
 }
 ```
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-sprint"></a>
 ### Sprint
 
@@ -8157,14 +5931,10 @@ Parent types: `BaseEntity`.
 
 ##### Methods
 - [`addIssue`](#addissue)
-- [`becomes`](#becomes)
 - [`containsIssue`](#containsissue)
 - [`findByExtensionProperties`](#findbyextensionproperties)
-- [`isChanged`](#ischanged)
 - [`isSwimlane`](#isswimlane)
-- [`oldValue`](#oldvalue)
 - [`removeIssue`](#removeissue)
-- [`was`](#was)
 
 #### Properties
 
@@ -8220,23 +5990,6 @@ Adds the issue to the sprint.
 | --- | --- | --- |
 | `issue` | `Issue` | The issue that is added to the sprint. |
 
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
 ##### containsIssue
 
 Checks whether the issue belongs to the sprint.
@@ -8280,22 +6033,6 @@ The set of Sprint entities that contain the specified extension properties.
 }
 ```
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
 ##### isSwimlane
 
 Checks whether the specified issue is represented as a swimlane on the agile board that the sprint belongs to.
@@ -8312,25 +6049,6 @@ Return type: `Boolean`.
 
 If the specified issue is represented as a swimlane in the sprint, returns `true`.
 
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
 ##### removeIssue
 
 Removes the issue from the sprint.
@@ -8340,25 +6058,6 @@ Removes the issue from the sprint.
 | Name | Type | Description |
 | --- | --- | --- |
 | `issue` | `Issue` | The issue that is removed from the sprint. |
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-state"></a>
 ### State
@@ -8374,11 +6073,7 @@ Parent types: `BaseEntity`, `Field`.
 - [`isResolved`](#isresolved)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -8399,23 +6094,6 @@ Readonly
 Return type: `Boolean`  
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### findByExtensionProperties
 
@@ -8444,60 +6122,6 @@ The set of State entities that contain the specified extension properties.
 }
 ```
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-tag"></a>
 ### Tag
 
@@ -8523,16 +6147,12 @@ Parent types: `BaseEntity`, `WatchFolder`.
 - [`updateShareGroup`](#updatesharegroup)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`canBeUsedForArticle`](#canbeusedforarticle)
 - [`canBeUsedForIssue`](#canbeusedforissue)
 - [`findByExtensionProperties`](#findbyextensionproperties)
 - [`findByName`](#findbyname)
 - [`findByOwner`](#findbyowner)
 - [`findTagByName`](#findtagbyname)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Constructors
 
@@ -8634,23 +6254,6 @@ Readonly
 Return type: `UserGroup`  
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### canBeUsedForArticle
 
@@ -8768,60 +6371,6 @@ Return type: `Tag`.
 
 The most relevant tag.
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-textprojectcustomfield"></a>
 ### TextProjectCustomField
 
@@ -8832,30 +6381,9 @@ Parent types: `BaseEntity`, `ProjectCustomField`, `SimpleProjectCustomField`.
 #### Contents
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### findByExtensionProperties
 
@@ -8883,60 +6411,6 @@ The set of TextProjectCustomField entities that contain the specified extension 
    property2: "value2"
 }
 ```
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-user"></a>
 ### User
@@ -8971,7 +6445,6 @@ Parent types: `BaseEntity`.
 - [`visibleName`](#visiblename)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`canLinkIssue`](#canlinkissue)
 - [`canUnvoteIssue`](#canunvoteissue)
 - [`canVoteIssue`](#canvoteissue)
@@ -8984,19 +6457,16 @@ Parent types: `BaseEntity`.
 - [`hasPermission`](#haspermission)
 - [`hasRoleGlobally`](#hasroleglobally)
 - [`hasRole`](#hasrole)
-- [`isChanged`](#ischanged)
 - [`isInGroup`](#isingroup)
 - [`isVotedForIssue`](#isvotedforissue)
 - [`isWatchingIssue`](#iswatchingissue)
 - [`notify`](#notify)
 - [`notifyOnCase`](#notifyoncase)
-- [`oldValue`](#oldvalue)
 - [`sendMail`](#sendmail)
 - [`unvoteIssue`](#unvoteissue)
 - [`unwatchArticle`](#unwatcharticle)
 - [`unwatchIssue`](#unwatchissue)
 - [`voteIssue`](#voteissue)
-- [`was`](#was)
 - [`watchArticle`](#watcharticle)
 - [`watchIssue`](#watchissue)
 
@@ -9184,23 +6654,6 @@ Readonly
 Return type: `String`  
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### canLinkIssue
 
@@ -9416,22 +6869,6 @@ Return type: `Boolean`.
 
 If the user is granted the specified role in the given scope, returns `true`.
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
 ##### isInGroup
 
 Checks whether the user is a member of the specified group.
@@ -9511,25 +6948,6 @@ Since: `2023.1`
 | `parameters` | `Object` | A JSON object that provides required parameters for the notification to render. Particular parameters depend on the notification case. |
 | `projectDocument` | `Issue`, `Article` | An issue or an article that this notification is about. The difference between providing it as a separately vs. passing it among other parameters is that in the former case the notification will be merged with other notifications on that issue/article. |
 
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
 ##### sendMail
 
 Sends an email notification to the email address that is set in the user profile. An alias for notify(subject, body, true).
@@ -9585,25 +7003,6 @@ Adds a vote on behalf of the user to the issue, if allowed.
 | --- | --- | --- |
 | `issue` | `Issue` | The issue to which the vote is added. |
 
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 ##### watchArticle
 
 Adds the current user to the article as a watcher (adds the `Star`).
@@ -9641,12 +7040,6 @@ Parent types: `BaseEntity`.
 - [`bundleElement`](#bundleelement)
 - [`possibleValues`](#possiblevalues)
 
-##### Methods
-- [`becomes`](#becomes)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
-
 #### Properties
 
 ##### bundleElement
@@ -9666,79 +7059,6 @@ Readonly
 Since: `2025.3`  
 
 Return type: `Set.<User>`  
-
-#### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-usergroup"></a>
 ### UserGroup
@@ -9761,13 +7081,9 @@ Parent types: `BaseEntity`.
 - [`users`](#users)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
 - [`findByName`](#findbyname)
-- [`isChanged`](#ischanged)
 - [`notifyAllUsers`](#notifyallusers)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -9847,23 +7163,6 @@ Return type: `Set.<User>`
 
 #### Methods
 
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
 ##### findByExtensionProperties
 
 Searches for UserGroup entities with extension properties that match the specified query.
@@ -9907,22 +7206,6 @@ Return type: `UserGroup`.
 
 The specified user group, or null when a group with the specified name is not found.
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
 ##### notifyAllUsers
 
 Sends an email notification to all of the users who are members of the group.
@@ -9942,44 +7225,6 @@ issue.oldValue('permittedGroup').notifyAllUsers('Visibility has been changed',
   ' has been changed to ' + permittedGroup.name);
 ```
 
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-userprojectcustomfield"></a>
 ### UserProjectCustomField
 
@@ -9995,14 +7240,10 @@ Parent types: `BaseEntity`, `ProjectCustomField`.
 - [`values`](#values)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
 - [`findValueByLogin`](#findvaluebylogin)
 - [`getPossibleValuesForIssue`](#getpossiblevaluesforissue)
-- [`isChanged`](#ischanged)
 - [`isValuePermittedInIssue`](#isvaluepermittedinissue)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -10032,23 +7273,6 @@ Readonly
 Return type: `Set.<User>`  
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### findByExtensionProperties
 
@@ -10111,22 +7335,6 @@ Return type: `Set.<User>`.
 
 The set of possible users.
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
 ##### isValuePermittedInIssue
 
 Checks if value is permitted in the issue.
@@ -10146,44 +7354,6 @@ Return type: `Boolean`.
 
 If the value can be used for the issue, returns `true`.
 
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-usertype"></a>
 ### UserType
 
@@ -10200,12 +7370,6 @@ Parent types: `BaseEntity`.
 - [`REPORTER`](#reporter)
 - [`STANDARD_USER`](#standard_user)
 - [`typeName`](#typename)
-
-##### Methods
-- [`becomes`](#becomes)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -10242,79 +7406,6 @@ Since: `2026.2`
 
 Return type: `String`  
 
-#### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-vcschange"></a>
 ### VcsChange
 
@@ -10336,14 +7427,10 @@ Parent types: `BaseEntity`, `AbstractVcsItem`.
 - [`version`](#version)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`extractCommands`](#extractcommands)
 - [`findByExtensionProperties`](#findbyextensionproperties)
 - [`getUrl`](#geturl)
-- [`isChanged`](#ischanged)
 - [`isVisibleTo`](#isvisibleto)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -10415,23 +7502,6 @@ Return type: `String`
 
 #### Methods
 
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
 ##### extractCommands
 
 Extracts commands from vcs change on behalf of provided user
@@ -10495,22 +7565,6 @@ Return type: `String`.
 
 The URL of the VCS change.
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
 ##### isVisibleTo
 
 Checks whether the specified user has access to view the VCS change.
@@ -10529,44 +7583,6 @@ Return type: `Boolean`.
 
 When 'true', the specified user has access to view the VCS change. Otherwise, 'false'.
 
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-vcsserver"></a>
 ### VcsServer
 
@@ -10581,12 +7597,6 @@ Parent types: `BaseEntity`.
 ##### Properties
 - [`url`](#url)
 
-##### Methods
-- [`becomes`](#becomes)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
-
 #### Properties
 
 ##### url
@@ -10597,79 +7607,6 @@ Readonly
 Since: `2018.1.38923`  
 
 Return type: `String`  
-
-#### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="type-watchfolder"></a>
 ### WatchFolder
@@ -10687,10 +7624,6 @@ Parent types: `BaseEntity`.
 - [`permittedUpdateUsers`](#permittedupdateusers)
 - [`shareGroup`](#sharegroup)
 - [`updateShareGroup`](#updatesharegroup)
-
-##### Methods
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
 
 #### Properties
 
@@ -10746,43 +7679,6 @@ Readonly
 
 Return type: `UserGroup`  
 
-#### Methods
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
 <a id="type-workitemattributevalue"></a>
 ### WorkItemAttributeValue
 
@@ -10798,11 +7694,7 @@ Parent types: `BaseEntity`.
 - [`name`](#name)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -10815,23 +7707,6 @@ Readonly
 Return type: `String`  
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### findByExtensionProperties
 
@@ -10860,60 +7735,6 @@ The set of WorkItemAttributeValue entities that contain the specified extension 
 }
 ```
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
-
 <a id="type-workitemprojectattribute"></a>
 ### WorkItemProjectAttribute
 
@@ -10932,8 +7753,6 @@ Parent types: `BaseEntity`.
 ##### Methods
 - [`findByExtensionProperties`](#findbyextensionproperties)
 - [`findValueByName`](#findvaluebyname)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
 
 #### Properties
 
@@ -11001,41 +7820,6 @@ Return type: `WorkItemAttributeValue`.
 
 The attribute value with the given name or null if such value does not exist.
 
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
 <a id="type-workitemtype"></a>
 ### WorkItemType
 
@@ -11049,12 +7833,8 @@ Parent types: `BaseEntity`.
 - [`name`](#name)
 
 ##### Methods
-- [`becomes`](#becomes)
 - [`findByExtensionProperties`](#findbyextensionproperties)
 - [`findByProject`](#findbyproject)
-- [`isChanged`](#ischanged)
-- [`oldValue`](#oldvalue)
-- [`was`](#was)
 
 #### Properties
 
@@ -11067,23 +7847,6 @@ Readonly
 Return type: `String`  
 
 #### Methods
-
-##### becomes
-
-Checks whether a field is set to an expected value in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field is set to the expected value, returns `true`.
 
 ##### findByExtensionProperties
 
@@ -11127,60 +7890,6 @@ Returns the set of work item types that are available in a project.
 Return type: `Set.<WorkItemType>`.
 
 The set of available work item types for the specified project.
-
-##### isChanged
-
-Checks whether the value of a field is changed in the current transaction.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the value of the field is changed in the current transaction, returns `true`.
-
-##### oldValue
-
-Returns the value that the field had before the current transaction. For a multi-value field, returns a
-collection containing the values that the field had before the transaction. If a single-value field is not
-changed in the transaction, returns null.
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field. |
-
-###### Returns
-
-Return type: `Object`.
-
-The value of the field before the current transaction. For a multi-value field, a collection
-containing the previous values. For an unchanged single-value field, null.
-
-##### was
-
-Checks whether a field was equal to an expected value prior to the current transaction.
-
-Since: `2019.2.55603`  
-
-###### Parameters
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fieldName` | `string` | The name of the field to check. |
-| `expected` | `string` | The expected value. |
-
-###### Returns
-
-Return type: `boolean`.
-
-If the field was equal to the expected value, returns `true`.
 
 <a id="types-additional-entities"></a>
 ## Additional Entities
@@ -11553,9 +8262,9 @@ You can access single values in the collection directly (see first(), last(), ge
 use an iterator (see entries(), values()), or traverse with forEach(visitor)
 and find(predicate) methods.
 
-The workflow API is based on ECMAScript 5.1.
-This Set implementation mimics the functionality supported by the
-[ES 6 Set interface](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set).
+The backend also supports standard JavaScript arrays and native Sets. YouTrack API Sets follow the source collection's order, which may differ from insertion order. Specify a sort in search queries when order matters.
+
+Use `slice()` (YouTrack 2025.3+) to copy an API Set into an array for operations such as filtering or sorting. The copy preserves iteration order and still references the same entities. Changes to the array's membership leave the source membership intact. A slice traverses from the start of the collection, so use a query to narrow large results.
 
 Type: `Object`  
 

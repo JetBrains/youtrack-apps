@@ -66,6 +66,12 @@ Run the release-readiness check only when release, distribution, or Marketplace
 publication is in scope. Do not add release work to an ordinary code or deploy
 task.
 
+### REST request troubleshooting
+
+When a CLI test fails, check the exact path for encoded whitespace and confirm that entity IDs belong to the API you are calling. For example, retrieve `id` from `/api/admin/projects?fields=id,shortName,name` when a YouTrack REST payload needs a project ID. A Hub Ring ID is a different identifier. For user management, use the YouTrack REST API on 2026.1+ and the Hub REST API on earlier versions.
+
+For issue writes, supply required fields and use the concrete issue field `$type`, such as `StateIssueCustomField`. If a field is conditional, set the controlling field to a value that exposes it before writing the dependent field. For attachment uploads, let the multipart client generate the `Content-Type` boundary. For deletion, use `DELETE /api/issues/{issueID}/attachments/{attachmentID}`.
+
 ## Step 6: Deployment and runtime validation
 
 Deploy, attach, enable, disable, or publish only when the user requests it. A
