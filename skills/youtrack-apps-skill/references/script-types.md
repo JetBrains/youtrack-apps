@@ -130,7 +130,8 @@ action: (ctx) => {
 #### DON'Ts
 
 - Do not put broad searches, large scans, remote calls, or expensive loops in `guard` or `action` because onChange rule runs inside of one request api transaction.
-- Do not expect a rule to re-fire in the same transaction after it has already executed.
+- Changes made by an on-change rule join the same transaction and can trigger other rules before commit. Design rules to work independently of execution order. A rule runs at most once per transaction.
+- When a transaction moves an issue, YouTrack checks the rules attached to the destination project.
 - Do not mutate unrelated entities unless the request explicitly needs that side effect.
 
 ### Action rule
@@ -322,7 +323,7 @@ Required shape:
 
 - There is no global `onSchedule`. Scheduled processing is per attached project only.
 - The action is applied only to issues that both match `search` and belong to the project the rule is attached to.
-- Avoid broad searches plus aggressive schedules.
+- Keep scheduled work below the default three-minute run limit. YouTrack skips remaining issues when the run times out and skips overlapping runs instead of queuing them. Each matched issue runs in its own transaction, so check the workflow log for per-issue failures.
 - Make `search` as selective as the YouTrack query syntax allows, then use `guard` only for additional selection that cannot be expressed in search.
 
 ##### Search
@@ -691,6 +692,8 @@ Response functions:
 - Because of this separation, one handler file must stay within one scope family.
 
 ##### Security and visibility
+
+- A nonempty `permissions` array requires any listed permission. On YouTrack 2026.3+, an object with exactly one of `allOf` or `anyOf` can require every permission or at least one. An omitted or empty array adds no check. YouTrack evaluates project permissions in the scoped project.
 
 - Prefer scoped endpoints because they provide the first access-control boundary. For example, use `scope: 'ISSUE'`
   instead of accepting an arbitrary issue ID when the endpoint is intended to work on the current issue.

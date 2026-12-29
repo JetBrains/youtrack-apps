@@ -29,6 +29,8 @@ Example registration script:
 
 When you have registered the widget, you can use the Host API to send alerts in YouTrack, invoke functions implemented as custom HTTP handlers, or store app data locally in the browser.
 
+On YouTrack 2026.3+, pass `onModalModeChange: ({isModal}) => { ... }` to `YTApp.register()` when widget layout depends on modal mode. The callback receives `isModal: true` on entry and `isModal: false` on exit, including when the user closes the modal.
+
 ## `YTApp` Object
 
 YouTrack injects the `YTApp` object into the widget iframe. Use this object to register the widget with the host application and to read information about the widget context.
@@ -62,7 +64,7 @@ host.alert('Hello world');
 
 ### `fetchYouTrack`
 
-This method lets the app use the YouTrack REST API.
+This method calls the YouTrack REST API using the current user's session. Keep tokens and authorization headers out of widget code.
 
 > Note: The `fetchYouTrack` method sends requests to YouTrack REST API endpoints under `/api`. It does not send requests to Hub REST API endpoints. To work with users, groups, and access management in YouTrack 2026.1 and later, use the corresponding YouTrack REST API endpoints. For Hub REST API calls, use `fetchHub()` where this method is available.
 
@@ -95,7 +97,7 @@ const ytResponse = await host.fetchYouTrack(
 
 > Warning: Requests That Require User Confirmation
 >
-> When a widget sends a REST request that can change or delete data, YouTrack can ask the user to confirm the request before it is sent. This confirmation is stored for the current user only.
+> When a widget sends a REST request that can change or delete data, YouTrack can ask the user to confirm the request before it is sent. This confirmation is stored for the current user only. On YouTrack 2026.3+, [approved manifest declarations](manifest.md#widget-rest-endpoint-declarations) suppress prompts for matching requests.
 >
 > If the widget is available to a broad audience, any user who can open the widget can confirm these requests on their own behalf. Configure app visibility and widget permissions so widgets that send such requests are available only to users who are expected to perform these actions.
 

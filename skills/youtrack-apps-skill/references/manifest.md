@@ -31,6 +31,7 @@ Each YouTrack app package must include a `manifest.json` file at the root of the
 | `changeNotes` | string | Description of changes in this app version. Displayed only in JetBrains Marketplace. Change notes can also be added or updated directly in Marketplace. |
 | `vendor` | object | Vendor information. For apps uploaded directly to a YouTrack site, this metadata comes from the manifest. For Marketplace apps, Marketplace vendor profile data is used instead. |
 | `aiToolPrefix` | string | Prefix for a custom MCP tool name. Needed only when the app package contains a script for a custom MCP tool. |
+| `youTrackApiAllowedEndpoints` | array | Optional [widget REST declarations](#widget-rest-endpoint-declarations). |
 | `widgets` | array | Widget objects included in the app. Each widget represents a frontend extension embedded into the YouTrack UI as an iframe. |
 
 ## YouTrack version compatibility
@@ -59,9 +60,18 @@ Each widget is a frontend extension rendered in a specific location in the YouTr
 | `indexPath` | string | Required path to the `index.html` file that defines the widget content and structure. |
 | `iconPath` | string | Relative path to the widget icon inside the app package. Required for `HELPDESK_CHANNEL`; optional for `ARTICLE_OPTIONS_MENU_ITEM` and `ISSUE_OPTIONS_MENU_ITEM`. |
 | `settingsSchemaPath` | string | Path to the JSON file that stores the settings schema for Markdown widgets. The file should be inside the folder that stores the code for the widget. |
-| `permissions` | string[] | Permission identifiers required to view and use the widget. Depending on app scope, permissions can be checked globally or per project. |
+| `permissions` | array or object | See [widget permission checks](widgets.md#conditional-visibility-permission-gated). |
+| `borderless` | boolean | YouTrack 2026.3+. Set to `true` on `MARKDOWN` widgets to hide the host frame, background, and header. |
 | `expectedDimensions` | object | Expected widget dimensions in pixels. Supported attributes are integer `width` and `height`. Supported by all extension points except `MARKDOWN` and `DASHBOARD_WIDGET`; YouTrack rejects it for those two extension points. |
 | `defaultDimensions` | object | Default widget dimensions. Supported only for `MARKDOWN` and `DASHBOARD_WIDGET`; YouTrack rejects it for other extension points. For `MARKDOWN`, use pixels or percentages, such as `"100px"` or `"40%"`. For `DASHBOARD_WIDGET`, use fractional dashboard grid units, such as `"8fr"`. |
+
+## Widget REST endpoint declarations
+
+On YouTrack 2026.3+, use the top-level `youTrackApiAllowedEndpoints` array for requests made by `host.fetchYouTrack()`. Each entry requires a `method` (GET, HEAD, OPTIONS, POST, PUT, PATCH, or DELETE), a `path` relative to `/api` such as `issues`, and a nonempty `description` of up to 1,000 characters.
+
+Use plain paths without a leading slash, `api/` prefix, query, fragment, URL encoding, placeholders, empty segments, or `..` segments. Method and path pairs must be unique regardless of case. Approval covers the path and its descendants for the same method across the app, so keep declarations narrow. Endpoints affecting `appPermissions` are blocked.
+
+Administrator approval suppresses matching widget request prompts. Current-user permissions still apply. Description-only edits preserve approval, while deleting a declaration clears it.
 
 ## Marketplace upload validation
 

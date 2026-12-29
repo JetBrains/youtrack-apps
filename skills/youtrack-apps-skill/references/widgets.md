@@ -89,17 +89,17 @@ current user before changing the widget code.
 
 A widget is shown to everyone by default. Two manifest-level mechanisms restrict it:
 
-- **`permissions`** — an array; only users holding **all** listed permissions see the widget. This is the conditional-visibility mechanism the generator emits.
+- **`permissions`** — the generator emits an array, which requires at least one listed permission. On YouTrack 2026.3+, an object with exactly one of `allOf` or `anyOf` can require every permission or at least one. Check the local build and package validation because older schemas may reject object syntax.
 - **`guard`** — a JS predicate that must return `true` for the widget to show. Finer-grained than permissions, but the generator does **not** emit it — add it to `manifest.json` by hand.
 *Note*: App visibility settings can restrict the widget visibility too.
 
 For `USER_CARD`, visibility restrictions apply to the user viewing the card. They do not restrict which users' cards show the widget.
 
 ```json
-"permissions": ["READ_ISSUE", "UPDATE_ISSUE"]
+"permissions": {"allOf": ["READ_ISSUE", "UPDATE_ISSUE"]}
 ```
 
-- Omit `permissions` (or empty array) → visible to everyone.
+- Omitting `permissions` or passing an empty array adds no permission check. REST requests and handlers enforce their own access rules.
 - The strings are YouTrack permission keys. A few common ones are `READ_ISSUE`, `UPDATE_ISSUE`, `READ_ARTICLE`, and `READ_USER`.
 - All supported extension points and permissions are listed in the SchemaStore YouTrack app schema: https://www.schemastore.org/youtrack-app.json. Check that schema when you need the complete current set.
 
