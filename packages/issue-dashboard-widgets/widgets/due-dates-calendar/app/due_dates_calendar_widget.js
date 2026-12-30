@@ -89,7 +89,7 @@ class DueDatesCalendarWidget extends React.Component {
   static youTrackServiceNeedsUpdate = service => !service.name;
 
   static getDefaultWidgetTitle = () =>
-    i18n('Due Date Calendar Widget');
+    i18n('Calendar Widget');
 
   static getWidgetTitle =
       (search,

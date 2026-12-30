@@ -26,7 +26,7 @@ msgid "Day"
 msgstr "crwdns9073108:0crwdne9073108:0"
 
 #: src/app/due_dates_calendar_widget.js:97
-msgid "Due Date Calendar Widget"
+msgid "Calendar Widget"
 msgstr "crwdns9674560:0crwdne9674560:0"
 
 #: src/app/edit-form.js:411

@@ -26,8 +26,8 @@ msgid "Day"
 msgstr "Gün"
 
 #: src/app/due_dates_calendar_widget.js:97
-msgid "Due Date Calendar Widget"
-msgstr "Son Tarih Takvimi Widget'ı"
+msgid "Calendar Widget"
+msgstr "Takvim Widget'ı"
 
 #: src/app/edit-form.js:411
 #: src/app/edit-form.js:49
