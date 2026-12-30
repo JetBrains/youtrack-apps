@@ -17,7 +17,7 @@ msgid "Day"
 msgstr ""
 
 #: src/app/due_dates_calendar_widget.js:83
-msgid "Due Dates Calendar Widget"
+msgid "Calendar Widget"
 msgstr ""
 
 #: src/app/edit-form.js:368

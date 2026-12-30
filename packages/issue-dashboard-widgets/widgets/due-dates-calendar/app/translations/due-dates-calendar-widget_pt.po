@@ -26,8 +26,8 @@ msgid "Day"
 msgstr "Dia"
 
 #: src/app/due_dates_calendar_widget.js:97
-msgid "Due Date Calendar Widget"
-msgstr "Widget de calendário de datas de vencimento"
+msgid "Calendar Widget"
+msgstr "Widget de calendário"
 
 #: src/app/edit-form.js:411
 #: src/app/edit-form.js:49

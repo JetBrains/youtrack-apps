@@ -26,8 +26,8 @@ msgid "Day"
 msgstr "天"
 
 #: src/app/due_dates_calendar_widget.js:97
-msgid "Due Date Calendar Widget"
-msgstr "截止日期日历微件"
+msgid "Calendar Widget"
+msgstr "日历微件"
 
 #: src/app/edit-form.js:411
 #: src/app/edit-form.js:49
