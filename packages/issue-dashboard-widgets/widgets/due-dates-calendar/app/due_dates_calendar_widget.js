@@ -692,7 +692,10 @@ class DueDatesCalendarWidget extends React.Component {
   }
 
   eventUpdatable = event => event.isUpdatable
-  canResize = () => this.state.canResize
+
+  // Day view shows all-day events in a single-day row, so a resize handle cannot change the date.
+  canResize = event => this.state.canResize &&
+    !(this.state.view === 'day' && event.allDay)
 
   // eslint-disable-next-line complexity
   renderContent = () => {
