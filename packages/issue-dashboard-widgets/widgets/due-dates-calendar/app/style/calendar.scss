@@ -131,14 +131,49 @@
   color: black;
 }
 
+// The default anchor is only as wide as the 3px icon, which makes it hard to grab.
+// Widen the hit area and stretch it to the event edge and full height.
+$resize-anchor-width: 8px;
+
+.rbc-addons-dnd .rbc-addons-dnd-resize-ew-anchor {
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+
+  display: flex;
+  align-items: center;
+
+  box-sizing: border-box;
+  width: $resize-anchor-width;
+
+  cursor: ew-resize;
+}
+
+.rbc-addons-dnd .rbc-addons-dnd-resize-ew-anchor .rbc-addons-dnd-resize-ew-icon {
+  margin: 0;
+}
+
+// Keep the icon near the outer edge of the hit area.
 .rbc-addons-dnd-resize-ew-anchor:first-child {
-  top: 3px !important;
-  left: 2px !important;
+  left: 0;
+
+  justify-content: flex-start;
+
+  padding-left: 2px;
 }
 
 .rbc-addons-dnd-resize-ew-anchor:last-child {
-  top: 3px !important;
-  right: 2px !important;
+  right: 0;
+
+  justify-content: flex-end;
+
+  padding-right: 2px;
+}
+
+// Keep the title out of the hit area so the icon does not overlap it.
+// The event container has a 1px border, so the padding is 1px less than the anchor width.
+.rbc-addons-dnd-resizable .event-link {
+  padding: 0 ($resize-anchor-width - 1px);
 }
 
 .rbc-addons-dnd-resize-ns-anchor:first-child {
